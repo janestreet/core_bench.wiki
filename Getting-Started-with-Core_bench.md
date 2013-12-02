@@ -39,8 +39,7 @@ If any of the function resulted in allocation of words on the major heap (mjWd) 
 
 In the simple case, a benchmark is simply a `unit -> unit` thunk and a name:
 <pre>
-    Bench.Test.create ~name:"Float add" (fun () ->
-      ignore (x +. y));
+    Bench.Test.create ~name:"Float add" (fun () -> ignore (x +. y));
 </pre>
 
 One can also create indexed benchmarks, which can be helpful in understanding non-linearities in the execution profiles of functions. For example:
