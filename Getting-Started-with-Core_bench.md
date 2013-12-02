@@ -9,7 +9,6 @@ let main () =
   Random.self_init ();
   let x = Random.float 10.0 in
   let y = Random.float 10.0 in
-  Core.Std.printf "x=%f y =%f\n%!" x y;
   Command.run (Bench.make_command [
     Bench.Test.create ~name:"Float add" (fun () ->
       ignore (x +. y));
