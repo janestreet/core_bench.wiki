@@ -1,4 +1,4 @@
-Core_bench is a micro-benchmarking library for OCaml that can measure execution costs of operations that take 1ns to about 100ms precisely. Core_bench tries to measure execution costs of such short-lived computations precisely while trying to account for delayed GC costs and noise introduced by other activity on the system.
+Core_bench is a micro-benchmarking library for OCaml that can measure execution costs of operations that take 1ns to about 100ms. Core_bench tries to measure execution costs of such short-lived computations precisely while trying to account for delayed GC costs and noise introduced by other activity on the system.
 
 The easiest way to get started is using an example: 
 <pre>
