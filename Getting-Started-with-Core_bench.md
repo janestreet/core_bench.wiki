@@ -35,9 +35,9 @@ Estimated testing time 30s (3 benchmarks x 10s). Change using -quota SECS.
 └───────────┴──────────┴─────────┴────────────┘
 </pre>
 
-If any of the function resulted in allocation of words on the major heap (mjWd) or promotions, columns corresponding to those would be automatically displayed. In general, if a column does not have sginificant values, the column is not displayed. 
+If any of the function resulted in allocation of words on the major heap (mjWd) or promotions, columns corresponding to those would be automatically displayed. In general, if a column does not have sginificant values, the column is not displayed. The most common options one would want to change are the `-q` flag which controls the time quota for testing and enabling/disabling specific columns. 
 
-The most common options one would want to change are the `-q` flag which controls the time quota for testing and enabling/disabling specific columns. Core_bench produces self documenting executables. Thsi documentation also closely corresponds to the functionality exposed through the .mli file and is a great way to interactively explore what the various options do. At the time of this writing `-?` displays:
+Core_bench produces self documenting executables. This documentation also closely corresponds to the functionality exposed through the .mli file and is a great way to interactively explore what the various options do. At the time of this writing `-?` displays:
 
 <pre>
 Benchmark for Float add, Float mul, Float div
