@@ -22,7 +22,7 @@ let main () =
 let () = main ()
 </pre>
 
-When compiled this gives you an executable which does the following:
+When compiled this gives you an executable:
 <pre>
 $ ./z.exe 
 Estimated testing time 30s (3 benchmarks x 10s). Change using -quota SECS.
