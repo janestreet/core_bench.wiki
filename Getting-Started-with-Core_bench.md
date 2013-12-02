@@ -37,6 +37,46 @@ Estimated testing time 30s (3 benchmarks x 10s). Change using -quota SECS.
 
 If any of the function resulted in allocation of words on the major heap (mjWd) or promotions, columns corresponding to those would be automatically displayed. In general, if a column does not have sginificant values, the column is not displayed. The most common options one would want to change are the `-q` flag which controls the time quota for testing and enabling/disabling specific columns. 
 
+In the simple case, a benchmark is simply a `unit -> unit` thunk and a name:
+<pre>
+    Bench.Test.create ~name:"Float add" (fun () ->
+      ignore (x +. y));
+</pre>
+
+One can also create indexed benchmarks, which can be helpful in understanding non-linearities in the execution profiles of functions. For example:
+<pre>
+open Core.Std
+open Core_bench.Std
+
+let main () =
+  Command.run (Bench.make_command [
+    Bench.Test.create_indexed
+      ~name:"Array.create"
+      ~args:[1;10;100;200;300;400]
+      (fun len ->
+         Staged.stage (fun () -> ignore(Array.create ~len 0)));
+  ])
+
+let () = main ()
+</pre>
+
+which produces:
+<pre>
+$ ./z.exe -q 3
+Estimated testing time 18s (6 benchmarks x 3s). Change using -quota SECS.
+┌──────────────────┬────────────┬─────────┬──────────┬────────────┐
+│ Name             │   Time/Run │ mWd/Run │ mjWd/Run │ Percentage │
+├──────────────────┼────────────┼─────────┼──────────┼────────────┤
+│ Array.create:1   │    26.60ns │   2.00w │          │      0.99% │
+│ Array.create:10  │    35.29ns │  11.00w │          │      1.31% │
+│ Array.create:100 │   108.39ns │ 101.00w │          │      4.03% │
+│ Array.create:200 │   178.45ns │ 201.00w │          │      6.64% │
+│ Array.create:300 │ 1_996.86ns │         │  301.00w │     74.25% │
+│ Array.create:400 │ 2_689.28ns │         │  401.00w │    100.00% │
+└──────────────────┴────────────┴─────────┴──────────┴────────────┘
+</pre>
+
+
 Core_bench produces self documenting executables. This documentation also closely corresponds to the functionality exposed through the .mli file and is a great way to interactively explore what the various options do. At the time of this writing `-?` displays:
 
 <pre>
