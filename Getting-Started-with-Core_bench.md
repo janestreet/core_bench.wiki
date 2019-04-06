@@ -34,7 +34,7 @@ Estimated testing time 30s (3 benchmarks x 10s). Change using -quota SECS.
 └───────────┴──────────┴─────────┴────────────┘
 </pre>
 
-If any of the function resulted in allocation of words on the major heap (mjWd) or promotions, columns corresponding to those would be automatically displayed. In general, if a column does not have sginificant values, the column is not displayed. The most common options one would want to change are the `-q` flag which controls the time quota for testing and enabling/disabling specific columns. 
+If any of the functions resulted in allocation of words on the major heap (mjWd) or promotions, columns corresponding to those would be automatically displayed. In general, if a column does not have sginificant values, the column is not displayed. The most common options one would want to change are the `-q` flag which controls the time quota for testing and enabling/disabling specific columns. 
 
 In the simple case, a benchmark is simply a `unit -> unit` thunk and a name:
 <pre>
