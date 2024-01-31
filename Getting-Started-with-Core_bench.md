@@ -2,8 +2,8 @@ Core_bench is a micro-benchmarking library for OCaml that can measure execution 
 
 The easiest way to get started is using an example: 
 <pre>
-open Core.Std
-open Core_bench.Std
+open Core
+open Core_bench
 
 let main () =
   Random.self_init ();
